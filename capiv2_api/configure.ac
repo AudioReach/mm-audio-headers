@@ -28,6 +28,7 @@ PKG_PROG_PKG_CONFIG
 
 AC_CONFIG_FILES([ \
         Makefile \
+        capiv2-api-headers.pc
         ])
 
 AC_OUTPUT
