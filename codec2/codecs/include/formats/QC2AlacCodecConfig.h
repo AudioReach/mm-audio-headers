@@ -338,6 +338,20 @@ public:
         return (frameLength > 0 && frameLength <= AlacDefaults::ALACMaxFrameLength);
     }
 
+    bool isOutputBufferSizeValid(uint32_t frameLength, uint32_t bitDepth, uint8_t channels) {
+        if (frameLength == 0 || channels == 0) {
+            return false;
+        }
+
+        uint32_t bytesPerSample = bitDepth >> 3;
+        if (bytesPerSample == 0) {
+            return false;
+        }
+
+        uint64_t outBufSize = static_cast<uint64_t>(frameLength) * bytesPerSample * channels;
+        return (outBufSize > 0 && outBufSize <= UINT32_MAX);
+    }
+
     bool isTuningParamValid(uint8_t tuningParam) {
         return (tuningParam >= 0 && tuningParam <= UINT8_MAX);
     }
@@ -377,6 +391,7 @@ public:
                 !isBitsPerSampleValid(getBitDepth()) ||
                 !isBitRateValid(getAvgBitRate()) ||
                 !isFrameLengthValid(getFrameLength()) ||
+                !isOutputBufferSizeValid(getFrameLength(), getBitDepth(), getChannels()) ||
                 !isMaxFrameBytesValid(getMaxFrameBytes()) ||
                 !isMaxRunValid(getMaxRun()) ||
                 !isTuningParamValid(getPbTuningParam()) ||
