@@ -28,7 +28,10 @@ PKG_PROG_PKG_CONFIG
 
 AC_CONFIG_FILES([ \
         Makefile \
-        mm-audio-headers.pc
+        acdbdata/kvh2xml.pc \
+        capiv2_api/capiv2-api-headers.pc \
+        audio-listen/audio-listen-headers.pc \
+        vui-dmgr/vui-dmgr-headers.pc
         ])
 
 AC_OUTPUT
