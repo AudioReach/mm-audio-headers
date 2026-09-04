@@ -1,0 +1,10 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: kvh2xml
+Description: kvh2xml key-value header for AudioReach
+Version: @VERSION@
+Libs: -L${libdir}
+Cflags: -I${includedir}/acdbdata
