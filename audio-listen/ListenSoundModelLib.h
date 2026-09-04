@@ -1,6 +1,6 @@
 /*============================================================================
-* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.         *
-* SPDX-License-Identifier: BSD-3-Clause                                      *
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.        *
+ * SPDX-License-Identifier: BSD-3-Clause                                     *
 * ===========================================================================*/
 
 /*======================================================================
@@ -60,7 +60,7 @@ extern "C" {
 /* Version format:
 external_major.external_minor.major.minor.revision.custom_alphabet.custom_number.reserved)
 (8.8.8.8.8.8.8.8 bits) */
-#define SML_VERSION 0x0900010008000000 // lib version 9.0_1.0.8
+#define SML_VERSION 0x0902010001000000 // lib version 9.2_1.0.1
 #define SML_COMBINED_MODEL_MAX_MODEL_NUM 5
 
 #define NUM_MAX_SETTING 10
@@ -147,6 +147,7 @@ typedef enum {
     kKeywordModelWithVop = 5,       // 1st Stage KW/User model + 2nd Stage User model
     kSecondStageKeywordModel = 6,   // 1st/2nd Stage Combined Keyword Model
     kSecondStageKeywordModelWithVop = 7,  // 1st/2nd Stage Combined UserKeyword
+    kSecondStageTextIndependentModel = 8,  // text independent model
 } listen_model_enum;
 
 typedef enum {
@@ -173,6 +174,13 @@ typedef enum _SML_CONFIG_STRUCTURE_ID {
     SML_CONFIG_ID_MODEL_SERIALIZE,
     SML_CONFIG_ID_RELEASE,
     SML_CONFIG_ID_COMPATIBILITY_CHECK,
+    SML_CONFIG_ID_TIUV_INIT,
+    SML_CONFIG_ID_SET_TIUV_PARAMS,
+    SML_CONFIG_ID_TIUV_SPEECH_QUALITY_CHECKING,
+    SML_CONFIG_ID_TIUV_GET_MODEL_SIZE,
+    SML_CONFIG_ID_TIUV_MODEL_CREATION,
+    SML_CONFIG_ID_TIUV_RELEASE,
+    SML_CONFIG_ID_TIUV_REINIT,
 } SML_CONFIG_STRUCTURE_ID;
 
 typedef enum _SML_MODEL_TYPE_ID {
@@ -184,6 +192,7 @@ typedef enum _SML_MODEL_TYPE_ID {
     SML_MODEL_ID_SVA_S_STAGE_UBM      = 0x0010,
     SML_MODEL_ID_SVA_F_STAGE_INTERNAL = 0x0020,
     SML_MODEL_ID_SVA_S_STAGE_UDK      = 0x0040,
+    SML_MODEL_ID_SVA_S_STAGE_CTIUV    = 0x0080,
     SML_MODEL_ID_SVA_END              = 0x0F00,
     SML_MODEL_ID_CUSTOM_START         = 0x1000,
     SML_MODEL_ID_CUSTOM_END           = 0xF000,
@@ -211,6 +220,27 @@ typedef struct sml_req_mem_struct {
     uint32_t required_mem_size;
     uint32_t reserved;
 } sml_req_mem_struct_t;
+
+typedef struct sml_tiuv_init_cfg_struct {
+    listen_model_type      model;
+    userId_t               userId; // required when model is combined model
+} sml_tiuv_init_cfg_struct_t;
+
+typedef struct sml_tiuv_params {
+    uint32_t maxAudioFrames = 3000;
+    uint32_t numPreGuardFrames = 15; // 150ms
+    uint32_t numPostGuardFrames = 15; // 150ms
+    uint32_t segmentOverlapFrames = 0;
+    uint32_t minSpeechFrames = 10;
+    int32_t  vadThresholdQ20 = 838860;
+    int32_t  vadNumHangoverFrames = 70;
+    uint32_t onlineMode = 0;
+} sml_tiuv_params_t;
+
+typedef struct sml_tiuv_process_struct {
+    uint32_t                     numUserRecording;
+    listen_user_recording       **pUserRecordings;
+} sml_tiuv_process_struct_t;
 
 typedef struct sml_eai_model_req_mem_struct {
     uint32_t required_mem_size;
@@ -415,12 +445,15 @@ typedef struct {
     int keywordEnd;
 } qualityCheckResult_t;
 
-typedef struct {
-    float epdPeakLevel;
-    float epdRmsLevel;
-    uint32_t n_epdSamplesClipping;
-    float percentageEpdSamplesClipping;
-} segmentedRecordingStats_t;
+typedef struct sml_speech_quality_result {
+    uint32_t detected;
+    float snr;
+    uint32_t totalSpeechFramesIn10ms;
+    float speechClippingRatio;
+    float speechRmsLevel;
+    float speechPeakLevel;
+    uint32_t reserved[10];
+} sml_speech_quality_result_t;
 
 typedef struct ada_params {
 

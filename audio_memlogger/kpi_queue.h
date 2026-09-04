@@ -5,8 +5,8 @@
 * \brief
 *      Defines memory structure for the KPI memory queue.
 *
-*  Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-*  SPDX-License-Identifier: BSD-3-Clause
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause
 */
 
 #define MEM_LOGGER_FUNC_NAME_MAX 61 // 61 to efficiently pack bytes into struct

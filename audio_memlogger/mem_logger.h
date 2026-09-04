@@ -6,8 +6,8 @@
 *      Defines platform agnostic APIs for logging items to memory
        and dumping them to the file system.
 
-*  Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-*  SPDX-License-Identifier: BSD-3-Clause
+* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+* SPDX-License-Identifier: BSD-3-Clause
 */
 
 #include <stddef.h>
