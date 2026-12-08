@@ -1,8 +1,8 @@
 /*
  * Interface between PAL and VoiceUI download manager.
  *
- * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
- * SPDX-License-Identifier: BSD-3-Clause-Clear
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause
  */
 #ifndef _VUI_DMGR_AUDIO_INTF_H
 #define _VUI_DMGR_AUDIO_INTF_H
