@@ -25,5 +25,8 @@ vuidmg_includedir = $(includedir)/vuidmgr-headers
 vuidmg_include_HEADERS = $(vuidmgr_headers)
 
 pkgconfigdir = $(libdir)/pkgconfig
-pkgconfig_DATA = mm-audio-headers.pc
+pkgconfig_DATA = acdbdata/kvh2xml.pc \
+                 capiv2_api/capiv2-api-headers.pc \
+                 audio-listen/audio-listen-headers.pc \
+                 vui-dmgr/vui-dmgr-headers.pc
 EXTRA_DIST = $(pkgconfig_DATA)
