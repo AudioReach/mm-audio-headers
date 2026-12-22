@@ -31,6 +31,29 @@ typedef enum PDK_STAGE2_STRUCT_ID {
     SVA_ID_THRESHOLD_TABLE_CONFIG, /** threshold table */
 } SVA_STRUCT_ID;
 
+typedef enum {
+    MMA2_MEMORY_CONFIG = 0, /* refers to mma2_memory_config_t */
+    MMA2_STATIC_CONFIG,     /* refers to mma2_static_cfg_t */
+    MMA2_VERSION,           /* refers to mma2_ver_param_t */
+    MMA2_RESET,             /* no structure needed for reset */
+    MMA2_DETECTION_RESULT,  /* refers to mma2_detection_result_t */
+    MMA2_DEINIT_EAI,        /* no structure needed for deinit eAI */
+} MMA2_STRUCT_IDS;
+
+typedef enum {
+    MMA2_SUCCESS = 0,       /* Successful operation */
+    MMA2_FAIL,              /* General failure */
+    MMA2_INVALIDPARAM,      /* Invalid parameter passed */
+    MMA2_NULLREF,           /* Null pointer passed as parameter */
+    MMA2_DATA_WRONGSIZE,    /* Not enough memory allocated for data block in init */
+    MMA2_WRONGMODEL,        /* model does not match the expected signature or fails to be parsed */
+    MMA2_EAI_FAIL,         /* eAI utility failure */
+    MMA2_INVALIDSTATE,      /* Parameter set in invalid state */
+    MMA2_DETECTED,          /* Detection is successful */
+    MMA2_REJECTED,          /* Detection is rejected */
+    MMA2_NEED_MORE_DATA     /* Need more data to make a decision */
+} MMA2_result;
+
 typedef struct pdk_stage2_threshold_config {
     uint32_t struct_size;
     int32_t smm_threshold;
@@ -220,12 +243,39 @@ typedef enum _STAGE2_UV_WRAPPER_STRUCT_ID {
     STAGE2_UV_WRAPPER_ID_ENROLLMENT,
     STAGE2_UV_WRAPPER_ID_MATCHING,
     STAGE2_UV_WRAPPER_ID_INFO_ALL,
+    STAGE2_UV_WRAPPER_ID_CL_THRESHOLD_OFFSET_PARAM,
+    STAGE2_UV_WRAPPER_ID_EAI_RUNTIME_VERSION,
+    STAGE2_UV_WRAPPER_ID_MERGE_CTIUV_MODEL,
+    STAGE2_UV_WRAPPER_ID_PARSE_CTIUV_MODEL,
+    STAGE2_UV_WRAPPER_ID_CTIUV_PARAMS,
+    STAGE2_UV_WRAPPER_ID_SET_REPEAT_PADDING,
+    STAGE2_UV_WRAPPER_ID_SSR_RECOVERY_CONFIG,
+    STAGE2_UV_WRAPPER_ID_MODEL_BACKEND_TYPE,
+    STAGE2_UV_WRAPPER_ID_DNNUV_ENROLL_EMBEDDING_VECTOR,
+    STAGE2_UV_WRAPPER_ID_DNNUV_MATCH_EMBEDDING_VECTOR,
+    STAGE2_UV_WRAPPER_ID_DNNUV_MATCH_EMBEDDING_VECTOR_AND_INFO,
+    STAGE2_UV_WRAPPER_ID_DNNUV_USER_ENROLL_EMBEDDING_VECTOR_AND_INFO,
+    STAGE2_UV_WRAPPER_ID_GET_NUM_OF_INITIAL_ENROLLS_IN_UV_MODEL,
+    STAGE2_UV_WRAPPER_ID_GET_INITIAL_ENROLLS_IN_UV_MODEL,
+    STAGE2_UV_WRAPPER_ID_BIE_FIND_DATA,
+    STAGE2_UV_WRAPPER_ID_GET_LONGTERM_USER_ENROLLS_IN_UV_MODEL,
+    STAGE2_UV_WRAPPER_ID_DNNUV_SAVE_ENROLL_EMB_VECTOR_AND_INFO_4BIE,
+    STAGE2_UV_WRAPPER_ID_DNNUV_SAVE_USER_ENROLL_EMB_VECTOR_AND_INFO_4BIE,
+    STAGE2_UV_WRAPPER_ID_DNNUV_SAVE_INITIAL_UV_THRESHOLD_OFFSET,
 }STAGE2_UV_WRAPPER_STRUCT_ID;
+
+typedef enum _STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE {
+    STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE_NONE = 0x0000,
+    STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE_EAI = 0x0001,
+    STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE_QNN = 0x0002,
+}STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE;
 
 /*
 stage2_uv_wrapper_result
 
 stage2_uv_wrapper_result is used to get result of user-verification processing.
+
+timeout:                [OUT]: whether TIUV processing reaches timeout
 
 is_detected:            [OUT]: detection result
 
@@ -241,7 +291,8 @@ antispoofing_score:     [OUT]: Antispoofing score
 
 */
 typedef struct stage2_uv_wrapper_result {
-    uint32_t reserved[8];
+    uint32_t reserved[7];
+    int32_t timeout;
     int32_t is_detected;
     int32_t is_anti_spoofing_passed;
     int32_t final_user_score;
@@ -313,5 +364,93 @@ typedef struct stage2_uv_wrapper_config {
     uint8_t *p_user_model;
 } stage2_uv_wrapper_config_t;
 
+/*
+stage2_uv_wrapper_ssr_recovery_config_t
+This structure determines if SSR is handled by client or not.
+*/
+typedef struct stage2_uv_wrapper_ssr_recovery_config {
+    uint32_t client_handling_ssr;
+} stage2_uv_wrapper_ssr_recovery_config_t;
+
+/*
+stage2_uv_wrapper_model_backend_type_t
+This structure helps in determining the model backend type.
+*/
+typedef struct stage2_uv_wrapper_model_backend_type {
+    uint32_t backend_type;
+} stage2_uv_wrapper_model_backend_type_t;
+
+/*
+stage2_uv_wrapper_ctiuv_config_t
+
+This structure defined the comtined TI-UV parameters associated with
+STAGE2_UV_WRAPPER_ID_CTIUV_PARAMS in enum STAGE2_UV_WRAPPER_STRUCT_ID
+
+nnvad_hangover_frames:   [IN]: NNVAD hangover frames in 10ms unit,
+                               filled by the caller
+
+nnvad_threshold:         [IN]: NNVAD threshold, fixed point 32Q20,
+                               filled by the caller
+
+nnvad_min_speech_frames: [IN]: NNVAD minimum speech frames in 10ms unit
+                               to be considered as voice activity,
+                               filled by the caller
+
+nnvad_pre_guard_frames:  [IN]: NNVAD guard frames in 10ms unit
+                               from speech start position,
+                               filled by the caller
+
+tiuv_thresholds[3]:      [IN]: TIUV thresholds, 1st element is only used for
+                               current implementation, filled by the caller
+
+tiuv_min_speech_frames:  [IN]: TIUV minimum speech frames in 10ms unit to be
+                               processed, filled by the caller
+
+tiuv_overlap_frames:     [IN]: overlap/shifting frames in 10ms unit for internal
+                               history buffer, filled by the caller
+
+get_max:                 [IN]: enable to get maximum scores from multiple UV
+                               processings, otherwise, return average score,
+                               filled by the caller
+
+timer_frames:            [IN]: # of Timer frames to make decision user is not
+                               detected, filled by the caller
+*/
+typedef struct stage2_uv_wrapper_ctiuv_config {
+    uint32_t nnvad_hangover_frames;
+    uint32_t nnvad_threshold;
+    uint32_t nnvad_min_speech_frames;
+    uint32_t nnvad_pre_guard_frames;
+    int32_t  tiuv_thresholds[3];
+    uint32_t tiuv_min_speech_frames;
+    uint32_t tiuv_overlap_frames;
+    uint32_t get_max;
+    int32_t timer_frames;
+    uint32_t reserved[7];
+} stage2_uv_wrapper_ctiuv_config_t;
+
+typedef struct mma2_detection_result_t {
+    int32_t sig_level_1;
+    int32_t sig_level_2;
+    int32_t corr_level_1;
+    int32_t corr_level_2;
+    int32_t corr_level_3;
+    int32_t corr_level_4;
+    int32_t filt_level_1;
+    int32_t filt_level_2;
+    int32_t filt_level_3;
+    int32_t filt_level_4;
+    int32_t lvd_level_1;
+    int32_t lvd_level_2;
+    int32_t nvd_level_1;
+    int32_t nvd_level_2;
+    int32_t reserved1;
+    int32_t reserved2;
+} mma2_detection_result_t;
+
+typedef struct stage2_mma_detection_result {
+    uint32_t detection_status;
+    mma2_detection_result_t *det_config;
+} stage2_mma_detection_result_t;
 
 #endif /* #ifndef CAPI_V2_EXTN_H */
