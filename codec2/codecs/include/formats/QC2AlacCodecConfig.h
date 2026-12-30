@@ -52,6 +52,9 @@ struct AlacDefaults {
     static const uint32_t ALACDefaultKbTuningParam = 14;
     static const uint32_t ALACDefaultMaxRun = 255;
     static const uint32_t ALACDefaultChannelLayoutTag = 0;
+    /*Per upstream ALAC spec (macosforge/alac):
+     packets above 16384 sample frames are not supported.*/
+    static const uint32_t ALACMaxFrameLength = 16384;
 };
 
 enum AlacKeys : uint32_t {
@@ -332,7 +335,21 @@ public:
     }
 
     bool isFrameLengthValid(uint32_t frameLength) {
-        return (frameLength > 0 && frameLength <= UINT32_MAX);
+        return (frameLength > 0 && frameLength <= AlacDefaults::ALACMaxFrameLength);
+    }
+
+    bool isOutputBufferSizeValid(uint32_t frameLength, uint32_t bitDepth, uint8_t channels) {
+        if (frameLength == 0 || channels == 0) {
+            return false;
+        }
+
+        uint32_t bytesPerSample = bitDepth >> 3;
+        if (bytesPerSample == 0) {
+            return false;
+        }
+
+        uint64_t outBufSize = static_cast<uint64_t>(frameLength) * bytesPerSample * channels;
+        return (outBufSize > 0 && outBufSize <= UINT32_MAX);
     }
 
     bool isTuningParamValid(uint8_t tuningParam) {
@@ -374,6 +391,7 @@ public:
                 !isBitsPerSampleValid(getBitDepth()) ||
                 !isBitRateValid(getAvgBitRate()) ||
                 !isFrameLengthValid(getFrameLength()) ||
+                !isOutputBufferSizeValid(getFrameLength(), getBitDepth(), getChannels()) ||
                 !isMaxFrameBytesValid(getMaxFrameBytes()) ||
                 !isMaxRunValid(getMaxRun()) ||
                 !isTuningParamValid(getPbTuningParam()) ||

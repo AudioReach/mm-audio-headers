@@ -79,6 +79,8 @@ enum AllKeyIds{
     USB_VENDOR_ID               = 0xE6000000,   /**< @h2xmle_name{USB_Vendor_Id} */
     TAG_KEY_ULTRASOUND_GAIN     = 0xE7000000,   /**< @h2xmle_name{UltrasoundGain} */
     PROXY_RX_TYPE               = 0xE7010000,   /**< @h2xmle_name{ProxyRxType} */
+    MMA_MODEL_TYPE              = 0xE7030000,   /**< @h2xmle_name{MMA_MODEL_TYPE} */
+    TRANSLATION_RX_GAIN_VALUES  = 0xE7050000,   /**< @h2xmle_name{TranslationRxGain} */
 };
 
 
@@ -111,6 +113,11 @@ enum Key_Values_StreamRX {
     INCALL_MUSIC_PLUS               = 0xA100001A,   /**< @h2xmle_name {Incall_Music_Plus}*/
     INCALL_MUSIC_COMPRESS_UPLINK    = 0xA100001B,   /**< @h2xmle_name {Incall_Music_Compress_Uplink}*/
     INCALL_MUSIC_COMPRESS_DOWNLINK  = 0xA100001C,   /**< @h2xmle_name {Incall_Music_Compress_Downlink}*/
+    PCM_IMMUTABLE                   = 0xA1000008,   /**< @h2xmle_name {PCM_Immutable_Playback}*/
+    CALL_TRANSLATION_RX             = 0xA1000009,   /**< @h2xmle_name {Call_Translation_Rx} @h2xmle_description {For Call Translation Rx use case with Voice and VoIP.}*/
+    PCM_OFFLOAD_PLAYBACK_MMAP       = 0xA100001E,   /**< @h2xmle_name {PCM_OFFLOAD_PLAYBACK_MMAP} @h2xmle_description {Type of MMAP-based playback is designed for power efficiency, with a significant amount of PCM data offloaded to the DSP. Unlike simple MMAP playback, which prioritizes latency.}*/
+    PCM_DEEP_BUFFER_MMAP            = 0xA100001D,   /**< @h2xmle_name {PCM_Deep_Buffer_Mmap_Playback}*/
+    SPATIAL_AUDIO_OFFLOAD_PLAYBACK  = 0xA100000B,   /**< @h2xmle_name {Spatial_Audio_Offload_Playback}*/
 };
 
 /**
@@ -133,6 +140,9 @@ enum Key_Values_DeviceRX {
     DUMMY_RX                = 0xA200000C,   /**< @h2xmle_name {Dummy_Rx}*/
     SPEAKER_TDM             = 0xA200000D,   /**< @h2xmle_name {Speaker_TDM} @h2xmle_description {Subgraph for TDM backend for speaker}*/
     SPEAKER_I2S             = 0xA200000E,   /**< @h2xmle_name {Speaker_I2S} @h2xmle_description {Subgraph for I2S backend for speaker}*/
+    SOUNDDOSECOMPUTATION    = 0xA2000012,   /**< @h2xmle_name {SoundDoseComputation} @h2xmle_description {Sub-graph to calculate Sound Dose Mel values for each of the RX device for Sound Dose calculation.}*/
+    HFP_RX                  = 0xA2000014,   /**< @h2xmle_name {HFP_RX} @h2xmle_description {two pairs of SCO links are needed, so need to add HFP RX device}*/
+    USB_RX_IMMUTABLE        = 0xA2000015,   /**< @h2xmle_name {USB_RX_IMMUTABLE} @h2xmle_description {Subgraph for USB RX immutable playback}*/
 };
 
 /**
@@ -159,6 +169,8 @@ enum Key_Values_DeviceTX {
     DUMMY_TX        = 0xA3000010,   /**< @h2xmle_name {Dummy_Tx}*/
     SPEAKERMIC_TDM  = 0xA3000011,   /**< @h2xmle_name {Speakermic_TDM} @h2xmle_description {Speaker mic device for TDM Backend.}*/
     SPEAKERMIC_I2S  = 0xA3000012,   /**< @h2xmle_name {Speakermic_I2S} @h2xmle_description {Speaker mic device for I2S Backend.}*/
+    HDMI_TX         = 0xA3000013,   /**< @h2xmle_name {HDMI_Tx} @h2xmle_description {HDMI input device for I2S backend.}*/
+    HFP_TX          = 0xA3000015,   /**< @h2xmle_name {HFP_TX} @h2xmle_description {two pairs of SCO links are needed, so need to add HFP TX}*/
 };
 
 /**
@@ -253,6 +265,7 @@ enum Key_Values_Channels {
     CHANNELS_14     = 14,   /**< @h2xmle_name {CHS_14}*/
     CHANNELS_15     = 15,   /**< @h2xmle_name {CHS_15}*/
     CHANNELS_16     = 16,   /**< @h2xmle_name {CHS_16}*/
+    CHANNELS_32     = 32,   /**< @h2xmle_name {CHS_32}*/
 };
 
 /**
@@ -357,6 +370,8 @@ enum Key_Values_DevicePP_Tx {
     DEVICEPP_TX_VOICE_FLUENCE_PRO_EXT_EC        = 0xAD00002F,   /**< @h2xmle_name {Voice_Fluence_Pro_EXT_EC} @h2xmle_description {Multi MIC EXT_EC scenarios ; at least 3 or more Micss in a voice call}*/
     DEVICEPP_TX_EC_REF                          = 0xAD000030,   /**< @h2xmle_name {Record_Echo_Ref_Mux} @h2xmle_description {Mux Capture data and Ec Ref}*/
     DEVICEPP_TX_AUDIO_FLUENCE_FFECNS            = 0xAD000032,   /**< @h2xmle_name {Audio_Fluence_FFECNS} @h2xmle_description {Fluence FFECNS record use case.}*/
+    DEVICEPP_TX_FLUENCE_SMECNS_OFFLOAD          = 0xAD000036,   /**< @h2xmle_name {Fluence_SMECNS_Offload} @h2xmle_description {Single mic ECNS offload}*/
+    DEVICEPP_TX_AUDIO_ZOOM                      = 0xAD000039,   /**< @h2xmle_name {Audio_ZOOM} @h2xmle_description {CamCorder record use case with AudioZoom support.}*/
 };
 
 /**
@@ -399,6 +414,7 @@ enum Key_Values_StreamPP_RX {
 */
 enum Key_Values_StreamPP_TX {
     STREAMPP_TX_DEFAULT = 0xB0000001,   /**< @h2xmle_name {StreamPP_Tx_Default} @h2xmle_description {Default PP Capture}*/
+    STREAMPP_TX_VAD     = 0xB0000002,   /**< @h2xmle_name {StreamPP_Tx_Vad} @h2xmle_description {Used to pick VAD stream PP SG}*/
 };
 
 /**
@@ -427,6 +443,7 @@ enum Key_Values_StreamTX {
     COMPRESS_CAPTURE            = 0xB1000012,   /**< @h2xmle_name {COMPRESS_CAPTURE}*/
     ULTRASOUND_CAPTURE          = 0xB1000013,   /**< @h2xmle_name {Ultrasound_Capture} @h2xmle_description {This is added to change the legacy ultrasound TX subgraph to stream type.}*/
     ASR                         = 0xB1000014,   /**< @h2xmle_name {ASR}*/
+    CALL_TRANSLATION_TX         = 0xB1000015,   /**< @h2xmle_name {Call_Translation} @h2xmle_description {For Call Translation use case with Voice and VoIP.}*/
 };
 
 /**
@@ -476,6 +493,7 @@ enum Key_Values_BtFormat {
     AAC_ABR         = 0xB5000006,   /**< @h2xmle_name {AAC_ABR}*/
     APTX_AD_QLEA    = 0xB5000007,   /**< @h2xmle_name {APTX_AD_QLEA}*/
     APTX_AD_R4      = 0xB5000008,   /**< @h2xmle_name {APTX_AD_R4}*/
+    APTX_PLUS       = 0xB500000A,   /**< @h2xmle_name {APTX_PLUS}*/
 };
 
 /**
@@ -548,6 +566,9 @@ enum Key_Values_Stream_Config {
     STREAM_CFG_VUI_MMA      = 0xBC000008,   /**< @h2xmle_name {MMA} @h2xmle_description {stream config key value for VoiceUI MMA (multi modal detection) usecase}*/
     STREAM_CFG_ASR_QC       = 0xBC000009,   /**< @h2xmle_name {ASR_QC}*/
     STREAM_CFG_ASR_CUSTOM   = 0xBC00000A,   /**< @h2xmle_name {ASR_Custom}*/
+    STREAM_CFG_SDZ_QC       = 0xBC00000B,   /**< @h2xmle_name {SDZ_QC}*/
+    STREAM_CFG_HIST_CAP     = 0xBC00000C,   /**< @h2xmle_name {HIST_CAP}*/
+    STREAM_CFG_ASR_OFFLOAD  = 0xBC00000D,   /**< @h2xmle_name {ASR_Offload}*/
 };
 
 /**
@@ -559,6 +580,12 @@ enum Key_Values_Stream_MuxDemux {
     TAG_VALUE_MUX_DEMUX_CONFIG_DOWNLINK                 = 2,    /**< @h2xmle_name {DL_Mono}*/
     TAG_VALUE_MUX_DEMUX_CONFIG_UPLINK_DOWNLINK_MONO     = 3,    /**< @h2xmle_name {UL_DL_Mono}*/
     TAG_VALUE_MUX_DEMUX_CONFIG_UPLINK_DOWNLINK_STEREO   = 4,    /**< @h2xmle_name {UL_DL_Stereo}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_VOICE                    = 5,    /**< @h2xmle_name {Mux_Demux_Voice_Connection}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_VOIP                     = 6,    /**< @h2xmle_name {Mux_Demux_VoIP_Connection}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_ASR_RAW_MIC              = 7,    /**< @h2xmle_name {ASR_RawMic_Mono}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_ASR_ICCR                 = 8,    /**< @h2xmle_name {ASR_ICCR_Mono}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_HIST_CAP_RAW_MIC         = 9,    /**< @h2xmle_name {HIST_CAP_RawMic_Mono}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_HIST_CAP_ICCR            = 10,   /**< @h2xmle_name {HIST_CAP_ICCR_Mono}*/
 };
 
 /**
@@ -572,6 +599,7 @@ enum Key_Values_SP_Dev_Map {
     LEFT_RIGHT                      = 3,    /**< @h2xmle_name {Left_Right}*/
     RIGHT_MONO_WITH_DISABLED_2SP    = 4,    /**< @h2xmle_name {Left_Mono_with_disable_2sp}*/
     LEFT_RIGHT_WITH_DISABLED_2SP    = 5,    /**< @h2xmle_name {Left_Right_with_disable_2sp}*/
+    LEFT_RIGHT_QUAD                 = 6,    /**< @h2xmle_name {Left_Right_Quad}*/
 };
 
 /**
@@ -584,6 +612,7 @@ enum Key_Values_SP_VI_Map {
     STEREO_SPKR                     = 2,    /**< @h2xmle_name {StereoSpeaker}*/
     RIGHT_SPKR_WITH_DISABLED_2SP    = 3,    /**< @h2xmle_name {RightSpeaker_with_disable_2sp}*/
     STEREO_SPKR_WITH_DISABLED_2SP   = 4,    /**< @h2xmle_name {StereoSpeaker_with_disable_2sp}*/
+    QUAD_SPKR                       = 5,    /**< @h2xmle_name {QuadSpeaker}*/
 };
 
 /**
@@ -822,6 +851,18 @@ enum Key_Values_UltrasoundGain {
 };
 
 /**
+    @h2xmlk_key         {TRANSLATION_RX_GAIN_VALUES}
+    @h2xmlk_description {TranslationRxGain}
+*/
+enum Key_Values_TranslationRxGain {
+    GAIN_HANDSET    = 0xE7050001,   /**< @h2xmle_name {Handset_Gain} @h2xmle_description {Set Gain Value for Handset for Call Translation RX MFC}*/
+    GAIN_SPEAKER    = 0xE7050002,   /**< @h2xmle_name {Speaker_Gain} @h2xmle_description {Set Gain Value for Speaker for Call Translation RX MFC}*/
+    GAIN_HEADPHONE  = 0xE7050003,   /**< @h2xmle_name {Headphone_Gain} @h2xmle_description {Set Gain Value for Headphone for Call Translation RX MFC}*/
+    GAIN_USB        = 0xE7050004,   /**< @h2xmle_name {USB_Gain} @h2xmle_description {Set Gain Value for USB for Call Translation RX MFC}*/
+    GAIN_BT         = 0xE7050005,   /**< @h2xmle_name {BT_Gain} @h2xmle_description {Set Gain Value for BT for Call Translation RX MFC}*/
+};
+
+/**
     @h2xmlk_key         {PROXY_RX_TYPE}
     @h2xmlk_description {Key for proxy record type}
     @range              {0xE7010001..0xE701FFFF}
@@ -829,6 +870,17 @@ enum Key_Values_UltrasoundGain {
 enum Key_Values_ProxyRxType {
     PROXY_RX_DEFAULT    = 0xE7010001,   /**< @h2xmle_name {PROXY_RX_DEFAULT} @h2xmle_description {Key used to identify unique default device RX subgraph proxy record usecase}*/
     PROXY_RX_WFD        = 0xE7010002,   /**< @h2xmle_name {PROXY_RX_WFD} @h2xmle_description {Key used to identify unique WiFi display device RX subgraph proxy record usecase.}*/
+};
+
+/**
+    @h2xmlk_key         {MMA_MODEL_TYPE}
+    @h2xmlk_description {Key for audio model type of MMA}
+    @range              {0xE7030001..0xE703FFFF}
+*/
+enum Key_Values_MMA_MODEL_TYPE {
+    MMA_NVD     = 0xE7030001,   /**< @h2xmle_name {MMA_NVD} @h2xmle_description {Value to indicate NVD model being used in MMA usecase}*/
+    MMA_VAD     = 0xE7030002,   /**< @h2xmle_name {MMA_VAD} @h2xmle_description {Value to indicate VAD model being used in MMA usecase}*/
+    MMA_VAD_ILD = 0xE7030003,   /**< @h2xmle_name {MMA_VAD_ILD} @h2xmle_description {Value to indicate VAD model with ILD enabled in MMA usecase}*/
 };
 
 /**
@@ -872,6 +924,7 @@ enum Cal_Keys {
     ck_HAPTICS_VI_Map              = HAPTICS_PRO_VI_MAP,
     ck_HAPTICS_Dev_Map             = HAPTICS_PRO_DEV_MAP,
     ck_USB_Vendor_Id               = USB_VENDOR_ID,
+    ck_MMA_MODEL_TYPE              = MMA_MODEL_TYPE,
 };
 
 
@@ -962,6 +1015,19 @@ enum Tag_Definitions {
     TAG_AMS_SW_RD_EP_4              = 0xC0000050, /**< @h2xmle_name {"ams_sw_rd_ep_4"} @h2xmle_description {tagged module can be used as shared memory endpoint in AMS} */
     TAG_TONE_RENDERER_MODULE        = 0xC0000051, /**< @h2xmle_name {"tone_renderer_module"} @h2xmle_description {this tag is used to identify the new module - ToneRenderer so miid can be queried from HLOS} */
     TAG_MODULE_ASR                  = 0xC0000057, /**< @h2xmle_name {"module_asr"} @h2xmle_description {Tag to be used to identify the MIID of ASR module} */
+    TAG_NS_LEVEL_CONTROL            = 0xC000005D, /**< @h2xmle_name {"ns_level_control"} */
+    TAG_UVCALL_VOICECUE             = 0xC000005A, /**< @h2xmle_name {"uvcall_voicecue"} @h2xmle_description {uv call voice cue } */
+    MODULE_SOUND_DOSE               = 0xC000005C, /**< @h2xmle_name {"module_sound_dose"} @h2xmle_description {Module computes momentary exposure values and report for the SoundDose Feature.}  */
+    TRANSLATION_ASR                 = 0xC0000060, /**< @h2xmle_name {"translation_asr"} @h2xmle_description {Use this tag for setting config to the ASR module in the Call Translation Graph.}  */
+    TRANSLATION_NMT                 = 0xC0000061, /**< @h2xmle_name {"translation_nmt"} @h2xmle_description {Use this tag for setting config to the NMT module in the Call Translation Graph.}  */
+    TRANSLATION_TTS                 = 0xC0000062, /**< @h2xmle_name {"translation_tts"} @h2xmle_description {Use this tag for setting config to the TTS module in the Call Translation Graph.}  */
+    TAG_MODULE_WNR                  = 0xC0000063, /**< @h2xmle_name {"module_wnr"} @h2xmle_description {Tag to be used to identify the MIID of WNR module} */
+    TAG_MODULE_SDZ                  = 0xC0000064, /**< @h2xmle_name {"module_sdz"} @h2xmle_description {Tag to be used to identify the MIID of speaker diarization module} */
+    MODULE_SA_HDT                   = 0xC0000066, /**< @h2xmle_name {"module_sa_hdt"} @h2xmle_description {Tag to be used to identify the MIID of spatializer headtracking module} */
+    MODULE_SPATIAL_AUDIO            = 0xC0000067, /**< @h2xmle_name {"module_spatial_audio"} @h2xmle_description {Tag to be used to identify the MIID of spatializer module} */
+    TAG_AUDIO_ZOOM                  = 0xC000006B, /**< @h2xmle_name {"audio_zoom_miqster"} @h2xmle_description {Tag to be used to set audio zoom factor on miqster module} */
+    TAG_VOICE_NS_RX_CONFIG          = 0xC000006C, /**< @h2xmle_name {"module_voice_ns_rx_config"} @h2xmle_description {Tag to be used to set dynamic transition mode on FNN_NS module} */
+    TAG_TRANSLATION_RX_GAIN         = 0xC0000068, /**< @h2xmle_name {"translation_rx_gain"} @h2xmle_description {Use this tag to control translation rx volume based on the device.} */
 };
 typedef enum Tag_Definitions Tag_Definitions;
 
@@ -1022,6 +1088,7 @@ enum Tag_Keys_TAG_STREAM_MFC {
 
 
 /**
+    @h2xmle_isVoice {true}
     @h2xmlk_modTagEnum {"stream_volume", TAG_STREAM_VOLUME}
     @h2xmlk_description {Stream Volume}
 */
@@ -1278,6 +1345,14 @@ enum Tag_Keys_TAG_MFC_SIDETONE {
 */
 enum Tag_Keys_TAG_ULTRASOUND_GAIN {
     tk1_ultrasound_gain = TAG_KEY_ULTRASOUND_GAIN,
+};
+
+/**
+    @h2xmlk_modTagEnum {"translation_rx_gain", TAG_TRANSLATION_RX_GAIN}
+    @h2xmlk_description {Use this tag to control translation rx gain based on the device.}
+*/
+enum Tag_Keys_TAG_TRANSLATION_RX_GAIN {
+    tk1_translation_rx_gain = TRANSLATION_RX_GAIN_VALUES,
 };
 
 
